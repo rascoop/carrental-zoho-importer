@@ -1,0 +1,205 @@
+{
+  "inputs": {
+    "contacts": {
+      "glob": "carrental.contacts*.xlsx",
+      "sheet": 0,
+      "headerRow": 1
+    },
+    "invoices": {
+      "glob": "carrental.invoices*.xlsx",
+      "sheet": 0,
+      "headerRow": 1
+    },
+    "reservationPayments": {
+      "glob": "carrental.reservationpayments*.xlsx",
+      "sheet": 0,
+      "headerRow": 1
+    },
+    "commissions": {
+      "glob": "carrental.tocommissions*.xlsx",
+      "sheet": 0,
+      "headerRow": 1
+    }
+  },
+  "defaults": {
+    "contactCurrency": "USD",
+    "invoiceItemName": "Car Rental",
+    "country": "CW"
+  },
+  "currencyMap": {
+    "NAF": "ANG",
+    "NAƒ": "ANG",
+    "ANG": "ANG",
+    "USD": "USD",
+    "EUR": "EUR"
+  },
+  "fixed": {
+    "invoices": {
+      "lineQty": 1
+    }
+  },
+  "contactsMap": {
+    "sourceId": [
+      "Customer ID",
+      "Contact ID",
+      "contact_id",
+      "id",
+      "CustomerId"
+    ],
+    "firstName": [
+      "First Name",
+      "first_name",
+      "Firstname",
+      "Given Name"
+    ],
+    "lastName": [
+      "Last Name",
+      "last_name",
+      "Lastname",
+      "Surname",
+      "Family Name"
+    ],
+    "company": [
+      "Company",
+      "Company Name",
+      "company_name",
+      "Business Name"
+    ],
+    "email": [
+      "Email",
+      "E-mail",
+      "email_address"
+    ],
+    "phone": [
+      "Phone",
+      "Phone Number",
+      "phone_number",
+      "Mobile"
+    ],
+    "currency": [
+      "Currency",
+      "Currency Code",
+      "currency",
+      "currency_code"
+    ],
+    "street": [
+      "Street",
+      "Address",
+      "address_line1"
+    ],
+    "street2": [
+      "Street 2",
+      "Address 2",
+      "address_line2"
+    ],
+    "city": [
+      "City",
+      "Town"
+    ],
+    "state": [
+      "State",
+      "Province",
+      "Region"
+    ],
+    "zip": [
+      "Zip",
+      "Postal",
+      "Postal Code",
+      "postal_code"
+    ],
+    "country": [
+      "Country",
+      "Country Code"
+    ]
+  },
+  "invoicesMap": {
+    "invoiceNumber": [
+      "Invoice Number",
+      "invoice_number",
+      "number",
+      "Invoice #"
+    ],
+    "invoiceDate": [
+      "Invoice Date",
+      "issued_on",
+      "date",
+      "Issued on",
+      "Issued On"
+    ],
+    "dueDate": [
+      "Due Date",
+      "due_date",
+      "Paid on"
+    ],
+    "customerId": [
+      "Customer ID",
+      "contact_id",
+      "customer_id"
+    ],
+    "customerName": [
+      "Customer Name",
+      "customer_name",
+      "client_name"
+    ],
+    "lineDescription": [
+      "Description",
+      "Item Description",
+      "notes",
+      "Line Description"
+    ],
+    "lineQty": [
+      "Qty",
+      "Quantity",
+      "Days",
+      "days"
+    ],
+    "lineRate": [
+      "Rate",
+      "Price",
+      "Unit Price",
+      "Daily Rate",
+      "rate"
+    ],
+    "lineTax": [
+      "Tax",
+      "Tax Name",
+      "tax_name",
+      "VAT"
+    ]
+  },
+  "output": {
+    "contacts": {
+      "templateCsv": "sample_contacts_new.csv",
+      "columns": {
+        "Contact Name": "contactName",
+        "Company Name": "company",
+        "First Name": "firstName",
+        "Last Name": "lastName",
+        "Email": "email",
+        "Phone": "phone",
+        "Billing Address": "street",
+        "Billing Street2": "street2",
+        "Billing City": "city",
+        "Billing State": "state",
+        "Billing Zip": "zip",
+        "Billing Country": "country",
+        "Currency Code": "currency"
+      }
+    },
+    "invoices": {
+      "templateCsv": "sample_invoices.csv",
+      "columns": {
+        "Invoice Number": "invoiceNumber",
+        "Customer Name": "customerName",
+        "Invoice Date": "invoiceDate",
+        "Due Date": "dueDate",
+        "Currency Code": "currency",
+        "Item Name": "itemName",
+        "Item Description": "itemDescription",
+        "Quantity": "quantity",
+        "Rate": "rate",
+        "Tax Name": "taxName"
+      }
+    }
+  }
+}

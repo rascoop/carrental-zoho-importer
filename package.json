@@ -1,0 +1,19 @@
+{
+  "name": "carrental-zoho-importer",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "inspect": "node src/inspect.js --in ./inputs --config ./config/mapping.json",
+    "inspect:json": "node src/inspect.js --in ./inputs --config ./config/mapping.json --out ./out/_inspect.json",
+    "map:help": "node src/map-help.js --inspect ./out/_inspect.json --config ./config/mapping.json",
+    "map:apply": "node src/map-help.js --inspect ./out/_inspect.json --config ./config/mapping.json --apply",
+    "build": "node src/cli.js --in ./inputs --out ./out --templates ./templates --config ./config/mapping.json"
+  },
+  "dependencies": {
+    "chalk": "^5.6.2",
+    "exceljs": "^4.4.0",
+    "fast-glob": "^3.3.3",
+    "yargs": "^18.0.0"
+  }
+}
