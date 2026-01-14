@@ -7,11 +7,11 @@ Convert CarRental Excel exports into Zoho Books import CSVs (contacts + invoices
 - Put XLSX exports in `inputs/` and template CSVs in `templates/`.
 - Run `npm run inspect:json` to generate `out/_inspect.json`.
 - Run `npm run map:help` to see mapping suggestions.
-- Run `npm run build` to generate `out/contacts.csv`, `out/invoices.csv`, `out/_diagnostics.json`.
+- Run `npm run build` to generate `out/contacts.csv`, `out/invoices.csv`, `out/payments.csv`, `out/_diagnostics.json`.
 
 ## Key files
 - `src/cli.js`: CLI wrapper, loads Excel + mapping + templates, writes outputs.
-- `src/core/index.js`: orchestration for contacts + invoices.
+- `src/core/index.js`: orchestration for contacts + invoices + payments.
 - `src/core/contacts.js`: builds contacts; uses currency normalization + defaults.
 - `src/core/invoices.js`: builds invoice line items; enforces contact currency.
 - `src/core/excel.js`: ExcelJS reader (header row + data rows).
@@ -27,6 +27,7 @@ Convert CarRental Excel exports into Zoho Books import CSVs (contacts + invoices
 - `pickColumn` selects the first candidate that matches a normalized header.
 - `buildContacts` maps rows to internal contact fields and builds a lookup by source id.
 - `buildInvoiceLines` maps invoice rows to line items and uses contact currency.
+- `buildPayments` derives payment rows from invoices.
 - `projectRows` (CLI) maps internal fields to Zoho CSV columns defined by templates.
 
 ## Important behaviors
@@ -36,7 +37,7 @@ Convert CarRental Excel exports into Zoho Books import CSVs (contacts + invoices
 - Output columns that do not map to an internal key are emitted as blank strings.
 
 ## Gotchas / risks
-- `mapping.fixed.invoices.quantity` is the key used in code, but `mapping.json` currently has `fixed.invoices.lineQty`. That means the fixed quantity override is not applied unless the key is renamed.
+- Preserve Windows (CRLF) line endings when editing files in this repo.
 - `readCsvHeaderColumns` uses naive CSV splitting, so quoted headers with commas would need a parser upgrade.
 - Fuzzy header matching uses token containment, which can select unintended headers if names overlap.
 
