@@ -1,0 +1,4 @@
+"Payment Number","Payment Number Prefix","Payment Number Suffix","Customer Name","Date","Mode","Exchange Rate","Amount","Description","Bank Charges","Reference Number","Invoice Number","Invoice Amount","Withholding Tax Amount","Branch Name","Deposit To","CF.Sample_field"
+"1","","1","Flashter Inc.","2020-07-20","Cash","1","2000","","","","INV-1","200","0","Head Office","cash","sample"
+"1","","1","Flashter Inc.","2020-07-20","Cash","1","2000","","","","INV-2","200","0","Head Office","HDFC","Sample"
+"3","","3","Flashter Inc.","2020-07-25","Check","10","150","","","","","","","Head Office","cash",""

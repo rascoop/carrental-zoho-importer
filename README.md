@@ -5,6 +5,7 @@ Transforms CarRental Excel exports into Zoho Books import CSV files.
 Current outputs (v1):
 - `contacts.csv`
 - `invoices.csv`
+- `payments.csv`
 - `_diagnostics.json`
 
 Future-ready design:
@@ -42,7 +43,8 @@ carrental-zoho-importer/
 
 2) Put your Zoho template CSV samples in `./templates/`:
 - `sample_contacts_new.csv`
-- `sample_zoho_invoices.csv`
+- `sample_invoices.csv`
+- `sample_payments.csv`
 
 3) Create your mapping config:
 - Copy `config/mapping.example.json` → `config/mapping.json`
@@ -94,7 +96,7 @@ npm run map:apply
 ```
 
 What it does:
-- compares your `contactsMap` and `invoicesMap` candidate lists to the actual XLSX headers
+- compares your `contactsMap`, `invoicesMap`, and `paymentsMap` candidate lists to the actual XLSX headers
 - finds best matches via heuristics
 - prepends suggested headers to each candidate list (non-destructive)
 - prints a ready-to-paste JSON snippet in the console
@@ -110,6 +112,7 @@ npm run build
 Writes to `./out/`:
 - `contacts.csv`
 - `invoices.csv`
+- `payments.csv`
 - `_diagnostics.json`
 
 ---
@@ -144,19 +147,27 @@ The system will pick the first candidate that exists in your XLSX headers.
 
 ---
 
-### 2) Output mapping (`output.contacts.columns`, `output.invoices.columns`)
+### 2) Output mapping (`output.contacts.columns`, `output.invoices.columns`, `output.payments.columns`)
 Zoho output columns are driven by your template CSV headers.
 You map each Zoho column to an internal field name:
 
 ```json
 "output": {
   "invoices": {
-    "templateCsv": "sample_zoho_invoices.csv",
+    "templateCsv": "sample_invoices.csv",
     "columns": {
       "Invoice Number": "invoiceNumber",
       "Customer Name": "customerName",
       "Quantity": "quantity",
       "Tax Name": "taxName"
+    }
+  },
+  "payments": {
+    "templateCsv": "sample_payments.csv",
+    "columns": {
+      "Payment Number": "paymentNumber",
+      "Customer Name": "customerName",
+      "Amount": "amount"
     }
   }
 }
@@ -249,10 +260,18 @@ If an invoice references a customer that cannot be matched:
 
 ---
 
+## Payments output
+
+`payments.csv` is generated from the invoice export (same input file). The importer:
+- maps payment-related fields using `paymentsMap`
+- falls back to invoice fields when a payment column is missing
+- computes a payment amount from line rate × quantity when needed
+- fills required branch name from `fixed.payments.branchName` or `defaults.branchName`
+
 ## Diagnostics
 
 `out/_diagnostics.json` includes:
-- chosen column picks for contacts/invoices
+- chosen column picks for contacts/invoices/payments
 - warnings (e.g. missing customer match)
 - headers detected
 
@@ -280,6 +299,10 @@ to the correct sheet index or name.
 
 ---
 
+## Field reference
+
+See `docs/zoho-import-fields.md` for Zoho field specs and required columns.
+
 ## Commands summary
 
 ```bash
@@ -287,5 +310,5 @@ npm run inspect         # print headers to console
 npm run inspect:json     # write out/_inspect.json for tooling
 npm run map:help         # suggest mapping candidates (dry run)
 npm run map:apply        # apply mapping suggestions to config/mapping.json
-npm run build            # generate out/contacts.csv + out/invoices.csv
+npm run build            # generate out/contacts.csv + out/invoices.csv + out/payments.csv
 ```

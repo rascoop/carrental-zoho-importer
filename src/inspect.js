@@ -76,14 +76,23 @@ async function inspectOne(label, cfg) {
   return { label, glob: cfg.glob, files: filesInfo, primary };
 }
 
+const contactsInspect = await inspectOne("contacts", mapping.inputs.contacts);
+const invoicesInspect = await inspectOne("invoices", mapping.inputs.invoices);
+const paymentsInspect = {
+  ...invoicesInspect,
+  label: "payments"
+};
+
 const result = {
   generatedAt: new Date().toISOString(),
   inputDir: inDir,
-  contacts: await inspectOne("contacts", mapping.inputs.contacts),
-  invoices: await inspectOne("invoices", mapping.inputs.invoices),
+  contacts: contactsInspect,
+  invoices: invoicesInspect,
+  payments: paymentsInspect,
   reservationPayments: await inspectOne("reservationPayments", mapping.inputs.reservationPayments),
   commissions: await inspectOne("commissions", mapping.inputs.commissions)
 };
+
 
 if (argv.out) {
   await fs.mkdir(path.dirname(argv.out), { recursive: true });

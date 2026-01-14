@@ -137,11 +137,23 @@ const invoicesPatch = showMapSection(
   invoicesPrimary.samples
 );
 
+// Payments (derived from invoices)
+const paymentsPrimary = inspect.payments ? requirePrimary(inspect.payments) : invoicesPrimary;
+const paymentsHeaders = paymentsPrimary.headers;
+printHeaderList("Payments", paymentsHeaders, paymentsPrimary.samples);
+
+const paymentsPatch = showMapSection(
+  "paymentsMap",
+  mapping.paymentsMap ?? {},
+  paymentsHeaders,
+  paymentsPrimary.samples
+);
+
 // Print a ready-to-paste snippet
 console.log(chalk.green(`\n\n=== Suggested mapping.json snippet (paste/compare) ===\n`));
 console.log(
   JSON.stringify(
-    { contactsMap: contactsPatch, invoicesMap: invoicesPatch },
+    { contactsMap: contactsPatch, invoicesMap: invoicesPatch, paymentsMap: paymentsPatch },
     null,
     2
   )
@@ -150,8 +162,10 @@ console.log(
 if (argv.apply) {
   mapping.contactsMap = contactsPatch;
   mapping.invoicesMap = invoicesPatch;
+  mapping.paymentsMap = paymentsPatch;
   await fs.writeFile(argv.config, JSON.stringify(mapping, null, 2), "utf8");
   console.log(chalk.green(`\nApplied updates to:`), argv.config);
 } else {
   console.log(chalk.gray(`\nDry run only. Use "npm run map:apply" to write changes.`));
 }
+

@@ -54,7 +54,7 @@ const contactsData = await loadFirstExcel("contacts", mapping.inputs.contacts);
 const invoicesData = await loadFirstExcel("invoices", mapping.inputs.invoices);
 
 // Later: reservationPayments + commissions can be loaded and joined, but not required for v1 outputs.
-const { contacts, invoiceLines, diagnostics } = runCore({
+const { contacts, invoiceLines, payments, diagnostics } = runCore({
   contactsData,
   invoicesData,
   mapping,
@@ -64,9 +64,11 @@ const { contacts, invoiceLines, diagnostics } = runCore({
 // Output columns driven by templates
 const contactsTemplate = path.join(templatesDir, mapping.output.contacts.templateCsv);
 const invoicesTemplate = path.join(templatesDir, mapping.output.invoices.templateCsv);
+const paymentsTemplate = path.join(templatesDir, mapping.output.payments.templateCsv);
 
 const contactCols = await readCsvHeaderColumns(contactsTemplate);
 const invoiceCols = await readCsvHeaderColumns(invoicesTemplate);
+const paymentCols = await readCsvHeaderColumns(paymentsTemplate);
 
 // Map internal row -> output row shape based on config.output.*.columns
 function projectRows(rows, colMap, outputCols) {
@@ -82,17 +84,21 @@ function projectRows(rows, colMap, outputCols) {
 
 const contactsOutRows = projectRows(contacts, mapping.output.contacts.columns, contactCols);
 const invoicesOutRows = projectRows(invoiceLines, mapping.output.invoices.columns, invoiceCols);
+const paymentsOutRows = projectRows(payments, mapping.output.payments.columns, paymentCols);
 
 await fs.mkdir(outDir, { recursive: true });
 
 await writeCsv(path.join(outDir, "contacts.csv"), contactCols, contactsOutRows);
 await writeCsv(path.join(outDir, "invoices.csv"), invoiceCols, invoicesOutRows);
+await writeCsv(path.join(outDir, "payments.csv"), paymentCols, paymentsOutRows);
 await fs.writeFile(path.join(outDir, "_diagnostics.json"), JSON.stringify(diagnostics, null, 2), "utf8");
 
 console.log(chalk.green(`\nWrote:`));
 console.log(`- ${path.join(outDir, "contacts.csv")}`);
 console.log(`- ${path.join(outDir, "invoices.csv")}`);
+console.log(`- ${path.join(outDir, "payments.csv")}`);
 console.log(`- ${path.join(outDir, "_diagnostics.json")}`);
+
 
 function computeLastInvoiceInfo(lines) {
   let lastInvoiceDate = "";

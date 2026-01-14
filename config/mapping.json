@@ -24,7 +24,8 @@
   "defaults": {
     "contactCurrency": "USD",
     "invoiceItemName": "Car Rental",
-    "country": "CW"
+    "country": "CW",
+    "branchName": "Head Office"
   },
   "currencyMap": {
     "NAF": "ANG",
@@ -35,7 +36,10 @@
   },
   "fixed": {
     "invoices": {
-      "lineQty": 1
+      "quantity": 1
+    },
+    "payments": {
+      "branchName": "Head Office"
     }
   },
   "contactsMap": {
@@ -167,22 +171,133 @@
       "VAT"
     ]
   },
+  "paymentsMap": {
+    "paymentNumber": [
+      "Payment Number",
+      "Receipt Number",
+      "Payment #",
+      "Transaction Number"
+    ],
+    "paymentNumberPrefix": [
+      "Payment Number Prefix"
+    ],
+    "paymentNumberSuffix": [
+      "Payment Number Suffix"
+    ],
+    "paymentDate": [
+      "Payment Date",
+      "Paid On",
+      "Paid Date",
+      "Date"
+    ],
+    "paymentMode": [
+      "Payment Mode",
+      "Mode",
+      "Payment Method"
+    ],
+    "exchangeRate": [
+      "Exchange Rate",
+      "FX Rate",
+      "Fx Rate"
+    ],
+    "amount": [
+      "Amount",
+      "Payment Amount",
+      "Amount Paid",
+      "Paid Amount",
+      "Total Paid"
+    ],
+    "description": [
+      "Description",
+      "Notes",
+      "Memo",
+      "Payment Description"
+    ],
+    "bankCharges": [
+      "Bank Charges",
+      "Charges",
+      "Bank Fees"
+    ],
+    "referenceNumber": [
+      "Reference Number",
+      "Reference",
+      "Ref Number",
+      "Transaction ID"
+    ],
+    "invoiceNumber": [
+      "Invoice Number",
+      "invoice_number",
+      "number",
+      "Invoice #"
+    ],
+    "invoiceAmount": [
+      "Invoice Amount",
+      "Invoice Total",
+      "Total",
+      "Amount Due",
+      "Total Amount"
+    ],
+    "withholdingTaxAmount": [
+      "Withholding Tax Amount",
+      "Withholding Tax",
+      "TDS",
+      "Retention"
+    ],
+    "branchName": [
+      "Branch Name",
+      "Branch"
+    ],
+    "depositTo": [
+      "Deposit To",
+      "Account",
+      "Payment Account"
+    ],
+    "customerId": [
+      "Customer ID",
+      "contact_id",
+      "customer_id"
+    ],
+    "customerName": [
+      "Customer Name",
+      "customer_name",
+      "client_name"
+    ],
+    "lineQty": [
+      "Qty",
+      "Quantity",
+      "Days",
+      "days"
+    ],
+    "lineRate": [
+      "Rate",
+      "Price",
+      "Unit Price",
+      "Daily Rate",
+      "rate"
+    ],
+    "customFieldSample": [
+      "CF.Sample_field",
+      "Sample Field",
+      "Sample_field"
+    ]
+  },
   "output": {
     "contacts": {
       "templateCsv": "sample_contacts_new.csv",
       "columns": {
-        "Contact Name": "contactName",
+        "Display Name": "contactName",
         "Company Name": "company",
         "First Name": "firstName",
         "Last Name": "lastName",
-        "Email": "email",
+        "EmailID": "email",
         "Phone": "phone",
+        "MobilePhone": "phone",
         "Billing Address": "street",
         "Billing Street2": "street2",
         "Billing City": "city",
         "Billing State": "state",
-        "Billing Zip": "zip",
         "Billing Country": "country",
+        "Billing Code": "zip",
         "Currency Code": "currency"
       }
     },
@@ -195,10 +310,32 @@
         "Due Date": "dueDate",
         "Currency Code": "currency",
         "Item Name": "itemName",
-        "Item Description": "itemDescription",
+        "Item Desc": "itemDescription",
         "Quantity": "quantity",
-        "Rate": "rate",
-        "Tax Name": "taxName"
+        "Item Price": "rate",
+        "Item Tax1": "taxName"
+      }
+    },
+    "payments": {
+      "templateCsv": "sample_payments.csv",
+      "columns": {
+        "Payment Number": "paymentNumber",
+        "Payment Number Prefix": "paymentNumberPrefix",
+        "Payment Number Suffix": "paymentNumberSuffix",
+        "Customer Name": "customerName",
+        "Date": "paymentDate",
+        "Mode": "paymentMode",
+        "Exchange Rate": "exchangeRate",
+        "Amount": "amount",
+        "Description": "description",
+        "Bank Charges": "bankCharges",
+        "Reference Number": "referenceNumber",
+        "Invoice Number": "invoiceNumber",
+        "Invoice Amount": "invoiceAmount",
+        "Withholding Tax Amount": "withholdingTaxAmount",
+        "Branch Name": "branchName",
+        "Deposit To": "depositTo",
+        "CF.Sample_field": "customFieldSample"
       }
     }
   }
